@@ -73,8 +73,8 @@ if st.button("Predict Yield"):
         if pesticide < 15:
             st.write("🐛 Increase Pesticide slightly, pests may reduce yield.")
         st.write("👉 If you follow this, there is a high chance of getting High Yield next time.")
-        if rainfall >= 600 and fertilizer >= 60 and pesticide >= 15:
-        st.write("✅ All values are good! Just continue same care.")
+            if rainfall >= 600 and fertilizer >= 60 and pesticide >= 15:
+                st.write("✅ All values are good! Just continue same care.")
 
     else: # Low
         st.write("⚠️ Low Yield expected - Be careful!")
