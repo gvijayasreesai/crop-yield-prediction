@@ -2,6 +2,7 @@
 import streamlit as st
 import pandas as pd
 import pickle
+import gzip
 
 # Page Settings
 st.set_page_config(page_title="Crop Yield Prediction", page_icon="🌾")
@@ -9,7 +10,8 @@ st.title("🌾 Crop Yield Prediction App")
 st.write("Enter Crop, State, Season, Area, Rainfall, Fertilizer, Pesticide - It will predict Yield as Low / Medium / High.")
 
 # Load Model and Features
-with open("best_model.pkl", "rb") as f:
+import gzip
+with gzip.open("best_model.pkl.gz", "rb") as f:
     model=pickle.load(f)
 with open("feature_columns.pkl", "rb") as f:
     feature_columns=pickle.load(f)
