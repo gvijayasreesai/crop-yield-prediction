@@ -10,9 +10,12 @@ st.title("🌾 Crop Yield Prediction App")
 st.write("Enter Crop, State, Season, Area, Rainfall, Fertilizer, Pesticide - It will predict Yield as Low / Medium / High.")
 
 # Load Model and Features
-import gzip
-with gzip.open("best_model.pkl.gz", "rb") as f:
-    model=pickle.load(f)
+df_train = pd.read_csv("cleaned_crop_yield.csv")
+X_train = df_train[feature_columns]
+y_train = pd.qcut(df_train['Yield'], 3, labels=[0,1,2]).astype(int)
+from sklearn.ensemble import RandomForestClassifier
+model = RandomForestClassifier(n_estimators=100, random_state=42, n_jobs=-1)
+model.fit(X_train, y_train)
 with open("feature_columns.pkl", "rb") as f:
     feature_columns=pickle.load(f)
 # User Inputs
