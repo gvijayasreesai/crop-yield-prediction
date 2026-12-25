@@ -6,7 +6,7 @@ import gzip
 
 # Page Settings
 st.set_page_config(page_title="Crop Yield Prediction", page_icon="🌾")
-st.title("🌾 Crop Yield Prediction App")
+st.title("🌾 AgriMitra - Smart Crop Yield Predictor")
 st.write("Enter Crop, State, Season, Area, Rainfall, Fertilizer, Pesticide - It will predict Yield as Low / Medium / High.")
 
 # Load Model and Features
@@ -73,6 +73,8 @@ if st.button("Predict Yield"):
         if pesticide < 15:
             st.write("🐛 Increase Pesticide slightly, pests may reduce yield.")
         st.write("👉 If you follow this, there is a high chance of getting High Yield next time.")
+        if rainfall >= 600 and fertilizer >= 60 and pesticide >= 15:
+        st.write("✅ All values are good! Just continue same care.")
 
     else: # Low
         st.write("⚠️ Low Yield expected - Be careful!")
