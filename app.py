@@ -58,7 +58,7 @@ if st.button("Predict Yield"):
     # --- FARMER RECOMMENDATION - SPECIAL PART ---
     st.header("👨‍🌾 Farmer Recommendation")
 
-    if prediction == 62:
+    if prediction == 2:
         st.balloons()
         st.write("🌾 Excellent! High Yield expected.")
         st.write("✅ Continue with this crop. Maintain same Fertilizer and Water levels.")
