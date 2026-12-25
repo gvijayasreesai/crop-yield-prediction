@@ -54,17 +54,16 @@ if st.button("Predict Yield"):
 
     # Prediction
     prediction = model.predict(input_data)[0]
-    st.success(f"Predicted Yield Class: **{prediction}**")
-
+    st.success(f"Predicted Yield Class: **{['Low','Medium','High'][int(prediction)]}**")
     # --- FARMER RECOMMENDATION - SPECIAL PART ---
     st.header("👨‍🌾 Farmer Recommendation")
 
-    if prediction == 'High':
+    if prediction == 62:
         st.balloons()
         st.write("🌾 Excellent! High Yield expected.")
         st.write("✅ Continue with this crop. Maintain same Fertilizer and Water levels.")
     
-    elif prediction == 'Medium':
+    elif prediction == 1:
         st.write("👍 Medium Yield expected.")
         st.write("**What to do?**")
         if rainfall < 600:
